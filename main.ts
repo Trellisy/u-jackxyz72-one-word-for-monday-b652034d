@@ -17,5 +17,12 @@ import { mkdirSync, writeFileSync } from "node:fs";
 
 const WORD = "Startday";
 
+// Gate check (published rules): /output/entry.txt must be UTF-8 text of
+// 1 to 20 characters, not only white space. Fail loudly rather than
+// submitting an entry the sealed scorer would mark invalid.
+if (WORD.length < 1 || WORD.length > 20 || WORD.trim().length === 0) {
+  throw new Error(`word fails the gate: ${JSON.stringify(WORD)}`);
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", WORD, "utf8");
